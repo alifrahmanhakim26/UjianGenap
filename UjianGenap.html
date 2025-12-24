@@ -1,0 +1,91 @@
+<html>
+<body>
+<script>
+
+let JumlahTransaksi = parseInt(prompt("Jumlah transaksi"));
+let DataTransaksi = [];
+
+let totaltransaksi = 0;
+let totaldiskon = 0;
+let totalpembayaran = 0;
+
+for (let i = 1; i <= JumlahTransaksi; i++) {
+
+  console.log(`\n=== Transaksi ke-${i} ===`);
+
+  let jenis = prompt("Jenis baju:");
+  let hargasatuan = parseFloat(prompt("Harga satuan:"));
+  let jumlahbaju = parseInt(prompt("Jumlah baju:"));
+  let sesi = prompt("Sesi (pagi / siang / malam):");
+
+  let totalharga = hargasatuan * jumlahbaju;
+  let diskon = 0;
+
+  if (sesi === "pagi") {
+
+    if (jumlahbaju < 10) {
+      diskon = 0;
+
+    } else if (jumlahbaju < 20) {
+      diskon =
+        (10 * hargasatuan * 0.05) +
+        ((jumlahbaju - 10) * hargasatuan * 0.10);
+
+    } else {
+      diskon =
+        (10 * hargasatuan * 0.05) +
+        (10 * hargasatuan * 0.12) +
+        ((jumlahbaju - 20) * hargasatuan * 0.22);
+    }
+
+  } else if (sesi === "malam") {
+
+  if (jumlahbaju < 10) {
+    diskon = jumlahbaju * hargasatuan * 0.05;
+
+  } else if (jumlahbaju < 20) {
+    let sisa = jumlahbaju - 10;
+    diskon =
+      (10 * hargasatuan * 0.10) +
+      (sisa * hargasatuan * 0.18);
+
+  } else {
+    let sisa = jumlahbaju - 20;
+    diskon =
+      (10 * hargasatuan * 0.10) +
+      (10 * hargasatuan * 0.18) +
+      (sisa * hargasatuan * 0.25);
+  }
+
+}
+
+  let totalbayaran = totalharga - diskon;
+
+  DataTransaksi.push({
+    jenis,
+    hargasatuan,
+    jumlahbaju,
+    sesi,
+    totalharga,
+    diskon,
+    totalbayaran
+  });
+
+  totaltransaksi += totalharga;
+  totaldiskon += diskon;
+  totalpembayaran += totalbayaran;
+
+  console.log("Total Harga :", totalharga);
+  console.log("Diskon :", diskon);
+  console.log("Total Bayar :", totalbayaran);
+}
+
+console.log("\n=== REKAP AKHIR PENJUALAN ===");
+console.log("Total Transaksi :", totaltransaksi);
+console.log("Total Diskon :", totaldiskon);
+console.log("Total Pembayaran :", totalpembayaran);
+console.log("Data Transaksi :", DataTransaksi);
+
+</script>
+</body>
+</html>
